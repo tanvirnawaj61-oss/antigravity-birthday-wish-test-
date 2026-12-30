@@ -1,0 +1,449 @@
+/* ==========================================================================
+   ROSEGLASS ATELIER — Phase 04: Grand Gift Reveal, Collection & Finale
+   ========================================================================== */
+
+/* ---------- Chapter XVII: Grand Gift Reveal Gateway ---------- */
+.gateway-hall {
+  position: relative;
+  min-height: clamp(430px, 60svh, 580px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-champagne);
+  background:
+    radial-gradient(ellipse 72% 52% at 50% 18%, rgba(255, 253, 251, 0.96) 0%, rgba(247, 227, 230, 0.56) 54%, rgba(234, 223, 242, 0.48) 100%),
+    linear-gradient(180deg, #fffdfb 0%, #f7ecee 100%);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(2.2rem, 6vw, 4.5rem) var(--space-5);
+  gap: var(--space-5);
+}
+
+.gateway-arch {
+  position: absolute;
+  inset: 22px clamp(20px, 8vw, 90px) 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(224, 173, 154, 0.52);
+  border-bottom: none;
+  background: radial-gradient(ellipse at 50% 18%, rgba(255, 253, 251, 0.65), transparent 68%);
+  pointer-events: none;
+}
+
+.gateway-arch::before {
+  content: '';
+  position: absolute;
+  inset: 14px 14px 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(183, 110, 121, 0.24);
+  border-bottom: none;
+}
+
+.gateway-ribbon {
+  position: relative;
+  width: 112px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-rose-gold), var(--color-champagne), var(--color-rose-gold), transparent);
+}
+
+.gateway-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.85rem);
+  letter-spacing: 0.14em;
+  line-height: 1.08;
+  color: var(--color-soft-ink);
+}
+
+.gateway-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gateway-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdfb 0%, rgba(224, 173, 154, 0.65) 70%, transparent 100%);
+  animation: moteRise 9s var(--ease-silk) infinite;
+}
+
+@keyframes moteRise {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(12px, -90px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Chapter XVIII: Individual Gift Reveal Stage ---------- */
+.gift-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.gift-pedestal-wrap {
+  position: relative;
+  width: min(100%, 490px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1300px;
+}
+
+.gift-box-stage {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 3vw, 24px);
+  background: linear-gradient(160deg, var(--color-pearl-white), #f7edf0);
+  border: 1px solid var(--border-champagne);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gift-box-stage--champagne {
+  background: linear-gradient(160deg, #fffdfb, #f4e5da);
+}
+
+.gift-box-stage--lavender {
+  background: linear-gradient(160deg, #fffdfb, #efe6f4);
+}
+
+.gift-box-stage--pearl {
+  background: linear-gradient(160deg, #fffdfb, #f7f1ee);
+}
+
+/* Gift Photo Presentation Frame */
+.gift-photo-reveal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  opacity: 0.14;
+  transform: scale(0.92);
+  transition: opacity 720ms var(--ease-silk), transform 760ms var(--ease-atelier);
+}
+
+.gift-photo-reveal--shown {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gift-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-pearl-white);
+  border: 1px solid var(--border-champagne);
+  box-shadow: 0 20px 44px rgba(77, 44, 54, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-photo-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Distinct Wrapping Layers for Each Configurable Reveal Style */
+.gift-wrap-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+  transition:
+    transform 820ms var(--ease-atelier),
+    opacity 680ms var(--ease-silk);
+}
+
+.gift-wrap-veil--satin-ribbon {
+  background: linear-gradient(145deg, rgba(247, 227, 230, 0.96), rgba(255, 253, 251, 0.96));
+}
+
+.gift-wrap-veil--pearl-paper {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(224, 173, 154, 0.08) 0,
+      rgba(224, 173, 154, 0.08) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    linear-gradient(160deg, #fffdfb, #f6ece7);
+}
+
+.gift-wrap-veil--roseglass-display {
+  background: linear-gradient(155deg, rgba(255, 253, 251, 0.88), rgba(234, 223, 242, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gift-wrap-veil--floating-frame {
+  background: radial-gradient(circle at 50% 42%, #fffdfb, #f2e2e7);
+}
+
+.gift-wrap-veil--presentation-stand {
+  background: linear-gradient(180deg, #fffdfb 0%, #f5e6df 100%);
+}
+
+/* Opening Animations */
+.gift-wrap-veil--open-satin-ribbon {
+  transform: translate3d(0, -102%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-wrap-veil--open-pearl-paper {
+  transform: scale(1.16) rotate(-4deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-wrap-veil--open-roseglass-display {
+  transform: translate3d(0, 0, 80px) scale(1.08);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-wrap-veil--open-floating-frame {
+  transform: rotateY(90deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-wrap-veil--open-presentation-stand {
+  transform: translate3d(102%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gift-ribbon-cross-h,
+.gift-ribbon-cross-v {
+  position: absolute;
+  background: linear-gradient(90deg, #c98f88, #f0cdd4, #b76e79);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.gift-ribbon-cross-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 18px;
+  transform: translateY(-50%);
+}
+
+.gift-ribbon-cross-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #c98f88, #f0cdd4, #b76e79);
+}
+
+.gift-bow-knot {
+  position: relative;
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f5d3c2, #b76e79 58%, #8c2f4b);
+  border: 2px solid rgba(255, 253, 251, 0.65);
+  box-shadow: 0 12px 26px rgba(140, 47, 75, 0.3);
+  color: var(--color-pearl-white);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-pedestal-base {
+  width: 82%;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(183, 110, 121, 0.24), transparent 72%);
+}
+
+.gift-meta-card {
+  width: min(100%, 560px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Empty / Private Setup State ---------- */
+.gift-empty-card {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.gift-status-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.gift-status-stat {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 251, 0.8);
+  border: 1px solid var(--border-hairline);
+}
+
+.gift-status-stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--color-deep-rose);
+}
+
+.gift-status-stat__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ---------- Chapter XIX: Asymmetric Editorial Collection Gallery ---------- */
+.collection-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 760px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .collection-item--feature {
+    grid-column: span 2;
+    max-width: 760px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .collection-item--stagger {
+    margin-top: 2.2rem;
+  }
+}
+
+.collection-item {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(255, 253, 251, 0.94), rgba(247, 227, 230, 0.4));
+  border: 1px solid var(--border-champagne);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: transform var(--duration-base) var(--ease-atelier),
+    box-shadow var(--duration-base) var(--ease-atelier);
+}
+
+.collection-item:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: var(--shadow-elevated);
+}
+
+.collection-item__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-pearl-white);
+  border: 1px solid rgba(183, 110, 121, 0.18);
+}
+
+.collection-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Chapter XXI: The Grand Finale ---------- */
+.finale-sanctuary {
+  position: relative;
+  min-height: clamp(460px, 64svh, 620px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-champagne);
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 24%, rgba(255, 253, 251, 0.98), rgba(247, 227, 230, 0.56) 56%, rgba(234, 223, 242, 0.44) 100%),
+    linear-gradient(180deg, #fffdfb 0%, #f8eef1 100%);
+  box-shadow: var(--shadow-elevated);
+  padding: clamp(2.4rem, 6vw, 4.5rem) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-5);
+  overflow: hidden;
+}
+
+.finale-flower-wrap {
+  width: clamp(120px, 24vw, 178px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finale-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.45rem + 2.4vw, 3.45rem);
+  letter-spacing: 0.1em;
+  line-height: 1.12;
+  color: var(--color-soft-ink);
+  max-width: 18ch;
+}

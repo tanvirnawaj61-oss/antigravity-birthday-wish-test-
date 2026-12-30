@@ -1,0 +1,387 @@
+/* ==========================================================================
+   ROSEGLASS ATELIER — Opening Cover Experience (Phase 01)
+   ========================================================================== */
+
+.opening {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding:
+    calc(var(--header-height) + var(--space-4))
+    max(var(--space-5), var(--safe-left), var(--safe-right))
+    calc(var(--space-8) + var(--safe-bottom));
+  position: relative;
+}
+
+.opening__layout {
+  width: 100%;
+  max-width: var(--container-max);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .opening {
+    padding-top: calc(var(--header-height) + var(--space-5));
+    padding-bottom: calc(var(--space-8) + 1rem);
+  }
+
+  .opening__layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    justify-items: stretch;
+  }
+}
+
+/* ---------- Editorial Text Column ---------- */
+.opening__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  order: 2;
+}
+
+@media (min-width: 960px) {
+  .opening__content {
+    align-items: flex-start;
+    text-align: left;
+    order: 1;
+    gap: var(--space-5);
+  }
+}
+
+.opening__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.opening__eyebrow-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--color-champagne);
+}
+
+.opening__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.opening__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.38rem, 1.15rem + 1vw, 2.05rem);
+  letter-spacing: 0.04em;
+  color: var(--color-deep-rose);
+}
+
+.opening__tagline {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.opening__message {
+  max-width: 34ch;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-md);
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.opening__invitation-note {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.7rem 1.25rem;
+  border-left: 2px solid var(--color-champagne);
+  background: linear-gradient(90deg, rgba(247, 227, 230, 0.42) 0%, transparent 100%);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.opening__invitation-note-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-rose-gold);
+}
+
+.opening__invitation-note-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.22rem, 1.1rem + 0.4vw, 1.48rem);
+  line-height: 1.25;
+  color: var(--color-deep-rose);
+}
+
+.opening__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .opening__actions {
+    align-items: flex-start;
+  }
+}
+
+.opening__micro-hint {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* ---------- Central Roseglass Arch Visual Composition ---------- */
+.opening__stage {
+  order: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+
+@media (min-width: 960px) {
+  .opening__stage {
+    order: 2;
+    max-width: 440px;
+  }
+}
+
+/* Soft radial halo behind the arch */
+.opening__halo {
+  position: absolute;
+  inset: -8% -10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 46% 42%, rgba(255, 253, 251, 0.92) 0%, rgba(247, 227, 230, 0.54) 42%, rgba(234, 223, 242, 0.25) 66%, transparent 78%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+/* Outer champagne architectural ring */
+.opening__arch-outer {
+  position: relative;
+  width: 84%;
+  height: 92%;
+  border-radius: var(--radius-arch);
+  padding: 12px;
+  background: linear-gradient(155deg, rgba(255, 253, 251, 0.92) 0%, rgba(247, 227, 230, 0.45) 48%, rgba(234, 223, 242, 0.55) 100%);
+  border: 1px solid var(--border-champagne);
+  box-shadow:
+    var(--shadow-elevated),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 900ms var(--ease-atelier);
+}
+
+.opening__stage:hover .opening__arch-outer {
+  transform: translate3d(0, -4px, 0) rotateX(1.5deg) rotateY(-1.5deg);
+}
+
+/* Inner museum gallery glass pane */
+.opening__arch-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  border: 1px solid rgba(183, 110, 121, 0.28);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 24%, rgba(255, 253, 251, 0.95) 0%, rgba(247, 227, 230, 0.5) 55%, rgba(217, 196, 220, 0.36) 100%),
+    linear-gradient(180deg, #fffdfb 0%, #f9eef0 62%, #f1e6f2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vw, 3.2rem) var(--space-5) clamp(1.6rem, 4vw, 2.5rem);
+  box-shadow: inset 0 18px 40px rgba(255, 253, 251, 0.8), inset 0 -18px 32px rgba(183, 110, 121, 0.08);
+}
+
+.opening__arch-caption-top {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.opening__crest-wrap {
+  width: clamp(138px, 36vw, 198px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.opening__arch-caption-bottom {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.opening__edition {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-deep-rose);
+  letter-spacing: 0.04em;
+}
+
+.opening__chapter-stamp {
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Floating atelier accent plaques for layered depth */
+.opening__plaque {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 251, 0.88);
+  border: 1px solid var(--border-champagne);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.opening__plaque--top {
+  top: 10%;
+  left: -2%;
+  animation: gentleFloat 7.5s var(--ease-silk) infinite alternate;
+}
+
+.opening__plaque--bottom {
+  bottom: 12%;
+  right: -2%;
+  animation: gentleFloat 8.8s var(--ease-silk) 600ms infinite alternate-reverse;
+}
+
+@media (max-width: 420px) {
+  .opening__plaque {
+    padding: 7px 10px;
+  }
+
+  .opening__plaque--top {
+    left: 0;
+  }
+
+  .opening__plaque--bottom {
+    right: 0;
+  }
+}
+
+.opening__plaque-label {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1;
+  color: var(--color-deep-rose);
+}
+
+.opening__plaque-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-champagne);
+  box-shadow: 0 0 0 3px rgba(224, 173, 154, 0.26);
+}
+
+/* Subtle diagonal glass sheen across the arch */
+.opening__arch-sheen {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(255, 253, 251, 0.42) 48%,
+    rgba(255, 253, 251, 0.08) 54%,
+    transparent 64%
+  );
+  pointer-events: none;
+}
+
+/* Delicate botanical line SVG positioned inside corners */
+.opening__botanical-line {
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 92px;
+  height: 92px;
+  color: var(--color-rose-gold);
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+@keyframes gentleFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+/* Staggered calm entrance animation */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: atelierReveal 900ms var(--ease-atelier) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes atelierReveal {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Mobile refinements (393x852, 428x926) */
+@media (max-width: 959px) {
+  .opening__stage {
+    max-width: min(76vw, 310px);
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .opening__arch-inner {
+    padding: 1.55rem 1rem 1.35rem;
+  }
+
+  .opening__crest-wrap {
+    width: clamp(114px, 31vw, 152px);
+  }
+
+  .opening__layout {
+    gap: var(--space-5);
+  }
+}

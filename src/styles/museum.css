@@ -1,0 +1,257 @@
+/* ==========================================================================
+   ROSEGLASS ATELIER — Chapter III: 3D Memory Museum
+   ========================================================================== */
+
+.museum-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(410px, 60svh, 580px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-champagne);
+  background: linear-gradient(180deg, #faf4f1 0%, #f1e5ea 100%);
+  box-shadow: var(--shadow-elevated);
+}
+
+.museum-canvas-host {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.museum-canvas-host:active {
+  cursor: grabbing;
+}
+
+.museum-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.museum-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: linear-gradient(160deg, #fffdfb, #f7e9ec);
+  color: var(--color-deep-rose);
+}
+
+.museum-loading__ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(183, 110, 121, 0.25);
+  border-top-color: var(--color-deep-rose);
+  animation: museumSpin 900ms linear infinite;
+}
+
+@keyframes museumSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Subtle top museum badge */
+.museum-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.museum-hud-top > * {
+  pointer-events: auto;
+}
+
+.museum-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.84);
+  border: 1px solid var(--border-champagne);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.museum-mode-toggle {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.88);
+  border: 1px solid var(--border-rose-gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-deep-rose);
+  backdrop-filter: blur(8px);
+}
+
+.museum-mode-toggle:hover {
+  background: var(--color-pearl-white);
+}
+
+/* Bottom floating plaque controls */
+.museum-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 251, 0.88);
+  border: 1px solid var(--border-champagne);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+.museum-hud-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+}
+
+.museum-hud-info__wall {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-rose-gold);
+}
+
+.museum-hud-info__title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink-primary);
+}
+
+.museum-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.museum-icon-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 253, 251, 0.9);
+  color: var(--color-soft-ink);
+  font-size: 0.82rem;
+  transition: border-color var(--duration-fast) var(--ease-silk),
+    color var(--duration-fast) var(--ease-silk);
+}
+
+.museum-icon-btn:hover {
+  border-color: var(--color-deep-rose);
+  color: var(--color-deep-rose);
+}
+
+.museum-artwork-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.museum-chip {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 253, 251, 0.72);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: all var(--duration-fast) var(--ease-silk);
+}
+
+.museum-chip--active {
+  background: var(--color-deep-rose);
+  border-color: var(--color-deep-rose);
+  color: var(--color-pearl-white);
+}
+
+/* ---------- Graceful CSS 3D Architectural Fallback ---------- */
+.museum-fallback {
+  position: absolute;
+  inset: 0;
+  padding: 60px var(--space-5) 110px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+  align-content: start;
+  perspective: 1100px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 253, 251, 0.95), transparent 65%),
+    linear-gradient(180deg, #faf3f1 0%, #f1e6ec 100%);
+}
+
+.museum-fallback__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-pearl-white);
+  border: 1px solid var(--border-champagne);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform var(--duration-base) var(--ease-atelier),
+    border-color var(--duration-fast) var(--ease-silk);
+}
+
+.museum-fallback__card:hover {
+  transform: translate3d(0, -4px, 18px);
+  border-color: var(--color-deep-rose);
+}
+
+.museum-fallback__card--active {
+  border-color: var(--color-deep-rose);
+  box-shadow: 0 18px 34px rgba(140, 47, 75, 0.16);
+}
+
+@media (max-width: 640px) {
+  .museum-viewport {
+    height: clamp(390px, 56svh, 480px);
+  }
+
+  .museum-hud-bottom {
+    padding: 10px 12px;
+  }
+
+  .museum-hud-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

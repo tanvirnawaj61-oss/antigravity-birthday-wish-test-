@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+.vite
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & local caches
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local backups & temporary archives
+*.zip
+*.bak
+backup-*/
+tmp/

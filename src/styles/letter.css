@@ -1,0 +1,219 @@
+/* ==========================================================================
+   ROSEGLASS ATELIER — Chapter VII: Handwritten Love Letter
+   ========================================================================== */
+
+.letter-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  min-height: 460px;
+}
+
+/* Sealed Letter Envelope */
+.letter-envelope-wrap {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  perspective: 1200px;
+}
+
+.letter-envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.52 / 1;
+  border-radius: 10px;
+  background:
+    linear-gradient(160deg, #fffdfb 0%, #f7ece8 100%);
+  border: 1px solid rgba(224, 173, 154, 0.72);
+  box-shadow:
+    0 28px 64px rgba(77, 44, 54, 0.14),
+    0 8px 20px rgba(183, 110, 121, 0.1);
+  overflow: hidden;
+  transition: transform 620ms var(--ease-atelier), opacity 480ms var(--ease-silk);
+}
+
+.letter-envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #fffdfb 0%, #f2e1e5 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 680ms var(--ease-atelier);
+  filter: drop-shadow(0 6px 10px rgba(77, 44, 54, 0.08));
+}
+
+.letter-envelope--opening .letter-envelope__flap {
+  transform: rotateX(175deg);
+}
+
+.letter-envelope__bottom-fold {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #f8f0ec 0%, #fffdfb 72%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+}
+
+.letter-envelope__label {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-signature);
+  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+  color: var(--color-deep-rose);
+}
+
+/* Open Cotton Paper Stationery Sheet */
+.letter-sheet {
+  position: relative;
+  width: min(100%, 690px);
+  padding: clamp(1.8rem, 5vw, 3.6rem) clamp(1.4rem, 5vw, 3.4rem);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(183, 110, 121, 0.065) 0,
+      rgba(183, 110, 121, 0.065) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    radial-gradient(ellipse at 50% 10%, #fffdfb 0%, #f9f2ee 74%, #f4e8ea 100%);
+  border: 1px solid rgba(224, 173, 154, 0.72);
+  box-shadow:
+    0 32px 72px rgba(77, 44, 54, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: letterUnfold 820ms var(--ease-atelier) forwards;
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.letter-sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid rgba(183, 110, 121, 0.18);
+  padding-bottom: var(--space-3);
+}
+
+.letter-sheet__date {
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-rose-gold);
+}
+
+.letter-sheet__seal-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f2cbb8, #8c2f4b);
+  color: var(--color-pearl-white);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(140, 47, 75, 0.24);
+}
+
+.letter-sheet__salutation {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.05rem);
+  color: var(--color-deep-rose);
+  line-height: 1.25;
+}
+
+.letter-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.letter-line {
+  font-family: var(--font-hand);
+  font-size: clamp(1.26rem, 1.1rem + 0.55vw, 1.56rem);
+  line-height: 1.62;
+  color: var(--color-soft-ink);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 720ms var(--ease-silk), transform 720ms var(--ease-atelier);
+}
+
+.letter-line--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-sheet__closing {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 780ms var(--ease-silk), transform 780ms var(--ease-atelier);
+}
+
+.letter-sheet__closing--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-sheet__closing-line {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-secondary);
+}
+
+.letter-sheet__signature {
+  font-family: var(--font-signature);
+  font-size: clamp(2.1rem, 1.75rem + 1.4vw, 3rem);
+  line-height: 1.15;
+  color: var(--color-deep-rose);
+}
+
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.letter-completion-banner {
+  width: min(100%, 690px);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 253, 251, 0.9), rgba(234, 223, 242, 0.42));
+  border: 1px solid var(--border-champagne);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}

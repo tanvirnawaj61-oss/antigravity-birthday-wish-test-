@@ -1,0 +1,109 @@
+/* ==========================================================================
+   ROSEGLASS ATELIER — Official Design Tokens
+   Distribution: 50% Pearl/Ivory · 20% Blush/Rose · 12% Lavender/Lilac
+                 10% Champagne/Rose Gold · 8% Deep Rose/Ink
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-pearl: #fbf7f4;
+  --color-pearl-white: #fffdfb;
+  --color-blush: #f7e3e6;
+  --color-soft-rose: #f0cdd4;
+  --color-rose-gold: #b76e79;
+  --color-champagne: #e0ad9a;
+  --color-deep-rose: #8c2f4b;
+  --color-soft-ink: #4d2c36;
+  --color-soft-lavender: #eadff2;
+  --color-muted-lilac: #d9c4dc;
+
+  /* Semantic Surface & Ink Roles */
+  --surface-canvas: var(--color-pearl);
+  --surface-paper: var(--color-pearl-white);
+  --surface-veil: rgba(255, 253, 251, 0.72);
+  --surface-blush-wash: rgba(247, 227, 230, 0.55);
+  --surface-lavender-wash: rgba(234, 223, 242, 0.42);
+  --surface-glass: rgba(255, 253, 251, 0.62);
+
+  --ink-primary: var(--color-soft-ink);
+  --ink-secondary: rgba(77, 44, 54, 0.76);
+  --ink-muted: rgba(77, 44, 54, 0.56);
+  --ink-accent: var(--color-deep-rose);
+  --ink-on-accent: var(--color-pearl-white);
+
+  /* Metallic Hairlines & Borders */
+  --border-hairline: rgba(183, 110, 121, 0.22);
+  --border-champagne: rgba(224, 173, 154, 0.52);
+  --border-rose-gold: rgba(183, 110, 121, 0.44);
+  --border-lilac: rgba(217, 196, 220, 0.65);
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-signature: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.15vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+  --text-md: clamp(1.12rem, 1.04rem + 0.4vw, 1.32rem);
+  --text-lg: clamp(1.45rem, 1.28rem + 0.8vw, 1.95rem);
+  --text-xl: clamp(2.1rem, 1.65rem + 2.1vw, 3.35rem);
+  --text-hero: clamp(2.55rem, 1.8rem + 3.6vw, 4.95rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-arch: 999px 999px 18px 18px;
+  --radius-pill: 999px;
+
+  /* Shadows — warm soft museum lighting */
+  --shadow-soft:
+    0 12px 34px rgba(77, 44, 54, 0.06),
+    0 2px 8px rgba(183, 110, 121, 0.06);
+  --shadow-elevated:
+    0 28px 70px rgba(77, 44, 54, 0.1),
+    0 8px 22px rgba(183, 110, 121, 0.08);
+  --shadow-button:
+    0 10px 26px rgba(140, 47, 75, 0.16),
+    0 2px 6px rgba(140, 47, 75, 0.08);
+  --shadow-inset-paper:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(183, 110, 121, 0.14);
+
+  /* Motion Curves */
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 220ms;
+  --duration-base: 420ms;
+  --duration-slow: 780ms;
+
+  /* Layout & Safe Areas */
+  --container-max: 1180px;
+  --container-editorial: 780px;
+  --header-height: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Z-Index Layers */
+  --z-backdrop: 0;
+  --z-scene: 10;
+  --z-chrome: 30;
+  --z-overlay: 50;
+  --z-modal: 80;
+}
